@@ -2,7 +2,7 @@ Welcome to the keep-crafting wiki!
 
 a brief tutorial on how to use the script:
 
-# How to add a new workbench:
+# How to add a new workbench
 - all workbenches are listed below Config.workbenches
 - to add a new workbench you need to enter the information below.
 ```lua
