@@ -51,7 +51,7 @@ job = {
           jobs = {}, -- reserved for future 
      },
 ```
--- How to add sub categories 
+- How to add sub categories 
 ```lua
 ['weapons'] = {
           key = 'weapons', -- must be same as table name 
@@ -116,4 +116,54 @@ local weapons_recipe = {
 -- the last step, add the recipe to a workbench
 ```lua
 recipes = { weapons_recipe },
+```
+# Item's crafting information
+- to choose a category for items you should specify just one category for that item
+- for example, if you have a 'weapons' category and want to put w_ar_carbinerifle under a sub-category 'rifles' you must specify sub-category as 'rifles' and then remove main category from the categories.
+```lua 
+categories = {
+             -- main = 'weapons',
+             sub = 'rifles',
+},
+```
+- to use main category to show items, first make sure that category has no sub-categories then you can add it as bewlow.
+```lua 
+categories = {
+             main = 'weapons',
+             -- sub = 'rifles',
+},
+```
+
+```lua 
+['w_ar_carbinerifle'] = {
+          categories = {
+               main = 'weapons',
+               sub = 'rifles',
+          },
+          item_settings = {
+               label = 'Rifle', -- items' label
+               image = 'weapon_advancedrifle', -- it's on hover image and located in qb-inventory's images (html/images)
+               object = { -- optional (to show prop when crafting an item)
+                    name = 'w_ar_carbinerifle',
+                    rotation = vector3(45.0, 0.0, 0.0)
+               },
+               level = 0, -- min required craftingrep to craft an item
+               job = {
+                    -- same as workbench restriction
+                    allowed_list = {},
+                    allowed_grades = {}
+               }
+          },
+          crafting = {
+               success_rate = 100, -- success_rate 
+               amount = 1, -- crafted amount
+               duration = 60, -- crafting duration
+               materials = { -- crafting materials 
+                    ["metalscrap"] = 50,
+                    ["steel"] = 60,
+                    ["rubber"] = 30,
+               },
+               exp_per_craft = 5
+          }
+     },
 ```
